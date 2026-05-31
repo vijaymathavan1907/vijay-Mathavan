@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, sans-serif;
+  --font-mono: "Fira Code", monospace;
+  --font-display: "Orbitron", sans-serif;
+
+  --color-cyber-blue: #00f0ff;
+  --color-cyber-green: #39ff14;
+  --color-cyber-purple: #bd00ff;
+  --color-cyber-dark: #050508;
+  --color-cyber-gray: #12121e;
+  
+  --animate-glitch: glitch 1s steps(2, start) infinite;
+  --animate-scanline: scanline 6s linear infinite;
+  --animate-pulse-glow: pulse-glow 2s infinite ease-in-out;
+  --animate-terminal-cursor: blink 1s step-end infinite;
+
+  @keyframes glitch {
+    0% { clip-path: inset(40% 0 61% 0); }
+    20% { clip-path: inset(92% 0 1% 0); }
+    40% { clip-path: inset(25% 0 58% 0); }
+    60% { clip-path: inset(76% 0 14% 0); }
+    80% { clip-path: inset(3% 0 88% 0); }
+    100% { clip-path: inset(55% 0 43% 0); }
+  }
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 0.8; }
+  }
+  @keyframes blink {
+    from, to { border-color: transparent }
+    50% { border-color: var(--accent-color, #00f0ff) }
+  }
+}
+
+:root {
+  --accent-color: #00f0ff; /* Defaults to cyber-blue */
+  --accent-color-rgb: 0, 240, 255;
+  --accent-glow: 0 0 15px rgba(var(--accent-color-rgb), 0.5);
+  --accent-glow-strong: 0 0 25px rgba(var(--accent-color-rgb), 0.8);
+}
+
+/* Light / Custom styles */
+body {
+  background-color: #030303;
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+
+/* Selection Color */
+::selection {
+  background-color: rgba(var(--accent-color-rgb), 0.3);
+  color: #ffffff;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020205;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--accent-color-rgb), 0.2);
+  border-radius: 4px;
+  border: 1px solid rgba(var(--accent-color-rgb), 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--accent-color-rgb), 0.5);
+}
+
+/* Glassmorphism Panel styles */
+.glass-panel {
+  background: rgba(10, 10, 15, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(var(--accent-color-rgb), 0.3);
+  box-shadow: 0 0 20px rgba(var(--accent-color-rgb), 0.05);
+}
+
+/* Glow Borders */
+.glow-border {
+  border: 1px solid rgba(var(--accent-color-rgb), 0.3);
+  box-shadow: 0 0 10px rgba(var(--accent-color-rgb), 0.1);
+}
+
+.glow-border:hover {
+  border-color: rgba(var(--accent-color-rgb), 0.8);
+  box-shadow: 0 0 20px rgba(var(--accent-color-rgb), 0.2);
+}
+
+/* Scanlines overlay effect */
+.scanlines {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanlines::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 2;
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+}
+
+.scanline-light::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(to bottom, rgba(var(--accent-color-rgb), 0) 0%, rgba(var(--accent-color-rgb), 0.05) 50%, rgba(var(--accent-color-rgb), 0) 100%);
+  animation: scanline 8s linear infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Hacker terminal green fallback or terminal classes */
+.terminal-glow {
+  text-shadow: 0 0 5px rgba(var(--accent-color-rgb), 0.5);
+}
+
+/* Glitch Typography */
+.glitch-wrapper {
+  position: relative;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+}
+
+.glitch-text::before {
+  left: 2px;
+  text-shadow: -1px 0 #ff00c1;
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch 5s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -2px;
+  text-shadow: -1px 0 #00f0ff, 0 1px #00f0ff;
+  clip: rect(85px, 450px, 140px, 0);
+  animation: glitch 5s infinite linear alternate-reverse;
+}
+
+/* Dot Grid Background Overlay */
+.cyber-grid {
+  background-size: 40px 40px;
+  background-image: 
+    radial-gradient(circle, rgba(var(--accent-color-rgb), 0.07) 1px, transparent 1px);
+}
+
+/* HSL styling overrides for premium feels */
+.accent-border {
+  border-color: rgba(var(--accent-color-rgb), 0.2);
+}
+.accent-bg {
+  background-color: rgba(var(--accent-color-rgb), 0.1);
+}
+.accent-text {
+  color: rgb(var(--accent-color-rgb));
+}
+.accent-glow-box {
+  box-shadow: 0 0 15px rgba(var(--accent-color-rgb), 0.2);
+}
+
+/* Utilities for light mode if toggled */
+.light-mode {
+  background-color: #f4f6fa;
+  color: #1e293b;
+  --accent-color: #3b82f6;
+  --accent-color-rgb: 59, 130, 246;
+}
+
+.light-mode .glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.light-mode .cyber-grid {
+  background-image: 
+    radial-gradient(circle, rgba(var(--accent-color-rgb), 0.04) 1px, transparent 1px);
+}
